@@ -1,0 +1,2 @@
+import {createClient} from '@supabase/supabase-js'; /** Server-only client. SUPABASE_SERVICE_ROLE_KEY is never imported by client components. */
+export const supabaseServerConfig=(()=>{const url=process.env.NEXT_PUBLIC_SUPABASE_URL;const serverKey=process.env.SUPABASE_SERVICE_ROLE_KEY;return url&&serverKey?{url,serverKey}:null})(); export const supabaseServer=supabaseServerConfig?createClient(supabaseServerConfig.url,supabaseServerConfig.serverKey,{auth:{autoRefreshToken:false,persistSession:false}}):null;

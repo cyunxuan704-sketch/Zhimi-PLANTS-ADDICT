@@ -1,0 +1,9 @@
+create table if not exists public.admin_roles (user_id uuid primary key references auth.users(id) on delete cascade, role text not null check(role in ('admin','editor')), created_at timestamptz not null default now());
+create table if not exists public.site_settings (id uuid primary key default gen_random_uuid(), key text unique not null, value jsonb not null, type text not null default 'text', updated_at timestamptz not null default now());
+alter table public.products add column if not exists compare_at_price integer, add column if not exists short_description text, add column if not exists pot_size text, add column if not exists spaces text, add column if not exists seo_title text, add column if not exists seo_description text, add column if not exists status text default 'draft', add column if not exists updated_at timestamptz not null default now();
+alter table public.plants add column if not exists common_questions text, add column if not exists updated_at timestamptz not null default now();
+alter table public.journal_articles add column if not exists content_html text, add column if not exists cover_image text, add column if not exists seo_title text, add column if not exists seo_description text, add column if not exists status text default 'draft', add column if not exists updated_at timestamptz not null default now();
+insert into storage.buckets (id,name,public) values ('products','products',true),('plants','plants',true),('journal','journal',true),('homepage','homepage',true) on conflict (id) do nothing;
+alter table public.admin_roles enable row level security; alter table public.site_settings enable row level security;
+create policy "public can read site settings" on public.site_settings for select using (true);
+-- Create an auth user first, then assign the role manually: insert into public.admin_roles(user_id,role) values ('AUTH_USER_UUID','admin');

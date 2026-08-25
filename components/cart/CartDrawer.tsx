@@ -1,0 +1,1 @@
+'use client'; import Link from 'next/link'; import {useCart} from '@/lib/cart'; export default function CartDrawer(){const {items}=useCart();const count=items.reduce((n,item)=>n+item.quantity,0);return <Link href="/cart" aria-label="開啟購物袋">購物袋 ({count})</Link>}

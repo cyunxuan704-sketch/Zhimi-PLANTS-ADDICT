@@ -1,0 +1,2 @@
+import {createClient} from '@supabase/supabase-js'; /** Optional browser client. Mock data remains active until both variables are set. */
+export const supabaseClientConfig=(()=>{const url=process.env.NEXT_PUBLIC_SUPABASE_URL;const anonKey=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;return url&&anonKey?{url,anonKey}:null})(); export const supabase=supabaseClientConfig?createClient(supabaseClientConfig.url,supabaseClientConfig.anonKey):null;

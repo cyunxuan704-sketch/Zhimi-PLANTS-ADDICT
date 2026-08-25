@@ -1,0 +1,1 @@
+import AdminGate from '@/components/admin/AdminGate'; import CmsEditor from '@/components/admin/CmsEditor'; export default function AdminHomepage(){return <main className="shell admin-page"><AdminGate><CmsEditor resource="homepage" title="首頁內容管理" fields={['key','value','type']}/></AdminGate><style>{`.admin-page{padding:80px 32px 130px}`}</style></main>}

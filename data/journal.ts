@@ -1,0 +1,3 @@
+import {JournalArticle} from '@/types'; import {images} from './images';
+const a=(slug:string,title:string,category:string,image:string):JournalArticle=>({slug,title,category,image,date:'2026.08.12',readTime:'5 min read',excerpt:'從日常觀察開始，理解植物真正需要的光線、水分與陪伴。',content:'植物照護不需要複雜的規則，而是建立一種穩定的觀看習慣。先感受空間的光線，觸摸介質的乾濕，再以緩慢的節奏回應植物的需要。這份指南整理了讓室內植物自在生長的關鍵。'});
+export const articles=[a('water-staghorn','鹿角蕨多久澆一次水？','植物養護',images.fern),a('indoor-foliage','適合室內空間的 5 種觀葉植物','植物選擇',images.monstera),a('snake-guide','虎尾蘭新手養護指南','植物養護',images.snake),a('choose-pot','如何選擇適合植物的盆器？','植物知識',images.pot),a('small-space','小坪數空間如何配置植物？','空間植栽',images.living),a('weekly-selection','植靡本週植物選物','新品分享',images.study)];

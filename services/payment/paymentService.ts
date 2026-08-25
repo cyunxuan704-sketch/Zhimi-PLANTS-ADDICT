@@ -1,0 +1,1 @@
+export type PaymentRequest={orderId:string;amount:number}; export const paymentService={create:async(_request:PaymentRequest)=>({status:'pending' as const,message:'Payment integration is not configured yet.'})};
